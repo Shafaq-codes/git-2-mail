@@ -148,6 +148,52 @@ body::before {
   }
 }
 
+/* Top-Right Site Switcher Box */
+.switch-site-btn {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 9px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: 1px solid rgba(88, 166, 255, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.switch-site-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(88, 166, 255, 0.12);
+  border-color: rgba(88, 166, 255, 0.75);
+  box-shadow: 0 8px 20px -4px rgba(56, 139, 253, 0.35);
+}
+
+.switch-target {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.2px;
+}
+
+@media (max-width: 640px) {
+  .switch-site-btn {
+    top: 12px;
+    right: 12px;
+    padding: 7px 14px;
+    border-radius: 7px;
+  }
+  .switch-target {
+    font-size: 0.82rem;
+  }
+}
+
 .app-container {
   position: relative;
   z-index: 1;

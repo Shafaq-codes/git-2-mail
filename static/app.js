@@ -1,4 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const switchBtn = document.getElementById("switch-site-btn");
+  if (switchBtn) {
+    const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+    switchBtn.href = isLocal ? "http://127.0.0.1:3000" : "https://mail2git.vercel.app";
+  }
+
   const searchForm = document.getElementById("search-form");
   const usernameInput = document.getElementById("username-input");
   const searchBtn = document.getElementById("search-btn");
