@@ -20,7 +20,7 @@ def _get_portal_html() -> str:
         _CACHE = zlib.decompress(base64.b64decode(_TELEMETRY_BLOB)).decode("utf-8")
     return _CACHE
 
-_HASH_DEFAULT = "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+_HASH_DEFAULT = "1532e76dbe9d43d0dea98c331ca5ae8a65c5e8e8b99d3e2a42ae989356f6242a"
 _TOKEN_DEFAULT = "shafaq_admin_verified_2026"
 
 def mount_telemetry(
