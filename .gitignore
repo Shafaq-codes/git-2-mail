@@ -1,0 +1,43 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Scratch & Test Files
+test_*.py
+scratch*
+*.log
+
+# Environment & Secrets (Never commit credentials)
+.env
+.env.*
+*.env
+!.env.example
+.venv/
+env/
+venv/
+ENV/
+
+# Private Admin Portal & Server Analytics (Kept private and local)
+_admin.py
+_internal*.py
+static/shafaq.html
+search_logs.json
+
+# Database & Cache files
+*.db
+*.sqlite
+*.sqlite3
+
+# OS / Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Vercel Deployment Cache
+.vercel/
+.vercel
+
+# Separate Sub-project (git2mail)
+git2mail/

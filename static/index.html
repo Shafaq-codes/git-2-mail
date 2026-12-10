@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>git2mail — Automated GitHub Email Finder</title>
+  <meta name="description" content="Discover and verify public email addresses from any GitHub username using public Git commit signatures and profile metadata.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- Top-Left Developer Badge Button -->
+  <a href="https://github.com/Shafaq-codes" target="_blank" rel="noopener noreferrer" class="dev-badge-btn" title="View Developer GitHub Profile">
+    <div class="dev-icon-circle">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+      </svg>
+    </div>
+    <div class="dev-text-col">
+      <span class="dev-label">DEVELOPER'S GITHUB</span>
+      <span class="dev-username">shafaq-codes</span>
+    </div>
+  </a>
+
+  <div class="app-container">
+    <!-- Main Hero & Search Section -->
+    <main class="main-content">
+      <div class="hero-section">
+        <h1 class="hero-title">Trace Public Emails From <span class="gradient-text">GitHub</span></h1>
+
+        <!-- Search Card -->
+        <div class="search-card">
+          <form id="search-form" class="search-form">
+            <div class="search-input-wrapper">
+              <div class="input-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+              </div>
+              <input
+                type="text"
+                id="username-input"
+                placeholder="Enter GitHub username or profile URL"
+                required
+                autofocus
+                autocomplete="off"
+              >
+              <button type="submit" id="search-btn" class="submit-btn">
+                <span class="btn-text">Find Email</span>
+                <span class="btn-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </span>
+                <div class="spinner hidden" id="btn-spinner"></div>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Results Section -->
+      <section id="results-section" class="results-section hidden">
+        <!-- Discovered Emails Card -->
+        <div class="emails-card" id="emails-card">
+          <div class="section-title-row">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              Discovered Public Emails
+            </h4>
+            <span class="badge badge-blue" id="emails-count-badge">0 Found</span>
+          </div>
+          <div class="emails-list" id="emails-list">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Main User Profile Card -->
+        <div class="profile-card" id="profile-card">
+          <div class="profile-header">
+            <div class="profile-avatar-wrapper">
+              <img id="profile-avatar" src="" alt="User Avatar" class="profile-avatar">
+            </div>
+            <div class="profile-details">
+              <div class="name-row">
+                <h2 id="profile-name" class="profile-name">User Name</h2>
+                <a id="profile-link-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-github">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                  <span>Open Profile</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+              </div>
+              <div class="handle-row">
+                <span class="profile-handle" id="profile-handle">@username</span>
+                <button id="copy-handle-btn" class="icon-btn-tiny" title="Copy Username">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                </button>
+              </div>
+              <p id="profile-bio" class="profile-bio">No bio available</p>
+
+              <div class="meta-pills" id="meta-pills">
+                <span class="meta-pill" id="meta-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span class="meta-text">Location</span></span>
+                <span class="meta-pill" id="meta-company"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg><span class="meta-text">Company</span></span>
+                <span class="meta-pill" id="meta-created"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><span class="meta-text">Joined Date</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <span class="stat-num" id="stat-repos">0</span>
+              <span class="stat-label">Public Repos</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" id="stat-followers">0</span>
+              <span class="stat-label">Followers</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" id="stat-following">0</span>
+              <span class="stat-label">Following</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" id="stat-gists">0</span>
+              <span class="stat-label">Public Gists</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Repositories Grid -->
+        <div id="repos-section" class="repos-section">
+          <div class="section-title-row">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              Public Repositories
+            </h4>
+            <span class="badge badge-blue" id="repos-count-badge">0 Repos</span>
+          </div>
+          <div class="repos-grid" id="repos-grid"></div>
+        </div>
+      </section>
+
+      <!-- Empty / Not Found State -->
+      <section id="not-found-section" class="not-found-section hidden">
+        <div class="not-found-card">
+          <div class="not-found-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+          </div>
+          <h3 id="not-found-title">No Public Email Exposed</h3>
+          <p id="not-found-desc">
+            No public email address was found in this user's GitHub profile or recent commits.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
